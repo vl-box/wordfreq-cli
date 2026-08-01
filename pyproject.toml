@@ -1,0 +1,18 @@
+[project]
+name = "wordfreq-cli"
+version = "0.2.0"
+description = "Word frequency counts for text files with stable tie-breaking."
+readme = "README.md"
+requires-python = ">=3.9"
+authors = [{ name = "Ethan Dawson" }]
+license = { text = "MIT" }
+
+[project.scripts]
+wordfreq = "wordfreq.cli:main"
+
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools]
+packages = ["wordfreq"]
