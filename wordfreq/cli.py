@@ -6,6 +6,7 @@ import argparse
 import json
 import sys
 
+from . import __version__
 from .counter import count_files
 
 
@@ -14,6 +15,7 @@ def build_parser() -> argparse.ArgumentParser:
         prog='wordfreq',
         description='Count words across text files and print the most common ones.',
     )
+    parser.add_argument('--version', action='version', version=f'%(prog)s {__version__}')
     parser.add_argument('paths', nargs='+', metavar='PATH', help='files or glob patterns')
     parser.add_argument('--top', type=int, default=20, help='rows to print (default: 20)')
     parser.add_argument('--min-length', type=int, default=1, help='drop tokens shorter than this')

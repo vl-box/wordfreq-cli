@@ -58,3 +58,8 @@ class CliTest(unittest.TestCase):
         with self.assertRaises(SystemExit) as ctx:
             self.run_cli([path, '--top', '0'])
         self.assertEqual(ctx.exception.code, 2)
+
+    def test_version_flag_exits_zero(self):
+        with self.assertRaises(SystemExit) as ctx:
+            self.run_cli(['--version'])
+        self.assertEqual(ctx.exception.code, 0)
